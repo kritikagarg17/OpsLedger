@@ -98,8 +98,8 @@ def request_refund(conn, args: RefundInput) -> dict:
         return {"error": f"No order {args.order_id} exists."}
     out = describe(decision)
     if decision.status == "eligible":
-        action = propose(conn, decision, "act_" + uuid.uuid4().hex[:10])
-        return out | {"result": "waiting_for_human_approval", "action_id": action["id"]}
+        propose(conn, decision, "act_" + uuid.uuid4().hex[:10])
+        return out | {"result": "waiting_for_human_approval"}
     withdraw(conn)      # the user moved on, so an older request must not stay clickable
     if decision.status == "needs_review":
         return _send_to_review(conn, decision)

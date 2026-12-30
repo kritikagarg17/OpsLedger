@@ -39,7 +39,7 @@ def chat(provider, messages, tools, patient=False) -> dict:
     waited = 0.0
     for attempt in range(5 if patient else 1):
         try:
-            r = requests.post(provider["url"], json=body, timeout=30,
+            r = requests.post(provider["url"], json=body, timeout=30 if patient else 12,
                               headers={"Authorization": f"Bearer {os.environ[provider['key']]}"})
         except requests.RequestException as error:
             problem, wait = type(error).__name__, 5

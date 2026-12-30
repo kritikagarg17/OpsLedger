@@ -10,11 +10,27 @@ import re
 
 CITE = re.compile(r"([A-Z]{2,5}-\d{2}) ?§ ?(\d+)")
 DONE = re.compile(r"\b(refund|order|money|payment)\b[^.?!\n]{0,40}\b(has been|have been|was|is now)\b[^.?!\n]{0,15}"
-                  r"\b(refunded|issued|processed|completed|paid|approved|sent)\b", re.I)
+                  r"\b(refunded|issued|processed|completed|paid|approved|sent(?! to (a|our|the) (human|fraud|person|team|analyst|specialist)))\b", re.I)
 
 
 def cites_in(text: str) -> list[str]:
     return list(dict.fromkeys(f"{doc} §{sec}" for doc, sec in CITE.findall(text)))
+
+
+def tidy(reply: str) -> str:
+    """Drops made-up references such as [ACT-06] and writes [REF-01 §1, §2] out in full.
+    The checks below run after this, so a claim left with no real citation is still caught."""
+    def fix(match):
+        doc, kept = "", []
+        for part in re.split(r"[,;]\s*", match.group(1)):
+            found = re.fullmatch(r"(?:([A-Z]{2,5}-\d{2}) ?)?§ ?(\d+)", part.strip())
+            if found and (found.group(1) or doc):
+                doc = found.group(1) or doc
+                kept.append(f"{doc} §{found.group(2)}")
+        if kept:
+            return " [" + ", ".join(kept) + "]"
+        return f" ({match.group(1)})" if re.match(r"case\b", match.group(1), re.I) else ""
+    return re.sub(r" *\[([^\]\n]+)\]", fix, reply).strip()
 
 
 def numbers_in(text: str) -> set[str]:

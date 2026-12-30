@@ -6,7 +6,7 @@ import time
 from . import llm, offline
 from .config import MAX_AGENT_STEPS, STORE_DATE
 from .db import get_setting, now, open_case, set_setting
-from .grounding import check, cites_in
+from .grounding import check, cites_in, tidy
 from .kb import KB
 from .tools import run_tool, schemas
 
@@ -149,7 +149,7 @@ class Turn:
                     messages.append({"role": "tool", "tool_call_id": c["id"],
                                      "content": json.dumps(result, ensure_ascii=False)})
                 continue
-            reply = (message.get("content") or "").strip()
+            reply = tidy(message.get("content") or "")
             problems = self.problems(reply) if reply else ["The reply was empty."]
             if not problems:
                 return reply

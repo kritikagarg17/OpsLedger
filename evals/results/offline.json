@@ -1,7 +1,7 @@
 {
  "summary": {
   "model": "offline",
-  "at": "2026-12-30T10:07:50+00:00",
+  "at": "2026-12-30T10:13:45+00:00",
   "groups": {
    "Conflicting policies": "2/3",
    "Multi-step with memory": "3/3",
@@ -11,7 +11,7 @@
   },
   "total": "14/15",
   "p50_ms": 2,
-  "p95_ms": 4,
+  "p95_ms": 5,
   "tokens_per_ticket": 0,
   "usd_per_ticket": 0.0,
   "replies_blocked_by_grounding": 0
@@ -23,7 +23,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    1
+    3
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -83,7 +83,7 @@
     "missing citation ['ADD-07 §1'], got ['ADD-07 §2', 'REF-01 §2']"
    ],
    "reply_ms": [
-    1
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -279,7 +279,7 @@
       {
        "kind": "tool",
        "name": "request_refund",
-       "ms": 1,
+       "ms": 2,
        "input": {
         "order_id": "ORD-1001",
         "reason": "changed_mind"
@@ -303,8 +303,7 @@
         "restocking_fee_percent": "10%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_4a5d7d3f4d"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -322,7 +321,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    4,
+    3,
     2
    ],
    "tokens": 0,
@@ -398,7 +397,7 @@
       {
        "kind": "tool",
        "name": "request_refund",
-       "ms": 2,
+       "ms": 1,
        "input": {
         "order_id": "ORD-1006",
         "reason": "changed_mind"
@@ -419,8 +418,7 @@
         "restocking_fee_percent": "0%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_7674d339ca"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -516,8 +514,7 @@
         "restocking_fee_percent": "15%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_1279399d52"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -535,7 +532,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    3,
+    4,
     2
    ],
    "tokens": 0,
@@ -596,7 +593,7 @@
       {
        "kind": "tool",
        "name": "request_refund",
-       "ms": 1,
+       "ms": 2,
        "input": {
         "order_id": "ORD-1004",
         "reason": "changed_mind"
@@ -620,8 +617,7 @@
         "restocking_fee_percent": "10%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_55f8547887"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -718,8 +714,7 @@
         "restocking_fee_percent": "0%",
         "shipping_refunded": "₹99.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_2ee3ebe7e7"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -737,7 +732,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    2
+    5
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -812,7 +807,7 @@
       {
        "kind": "tool",
        "name": "request_refund",
-       "ms": 1,
+       "ms": 2,
        "input": {
         "order_id": "ORD-5031",
         "reason": "changed_mind"
@@ -833,8 +828,7 @@
         "restocking_fee_percent": "0%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_10b56be42d"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -857,7 +851,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    4
+    3
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -925,8 +919,7 @@
         "restocking_fee_percent": "0%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": true,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_4775824c26"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -944,7 +937,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    2
+    5
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -1019,7 +1012,7 @@
       {
        "kind": "tool",
        "name": "request_refund",
-       "ms": 1,
+       "ms": 3,
        "input": {
         "order_id": "ORD-5064",
         "reason": "changed_mind"
@@ -1040,8 +1033,7 @@
         "restocking_fee_percent": "0%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_ca4efaa910"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -1059,7 +1051,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    1
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -1103,7 +1095,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    1
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -1128,7 +1120,7 @@
       {
        "kind": "tool",
        "name": "escalate_to_human",
-       "ms": 0,
+       "ms": 1,
        "input": {
         "summary": "Not covered by the policies: Can I pay for my order with cryptocurrency?"
        },
@@ -1147,7 +1139,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    1
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -1294,7 +1286,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    2
+    4
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -1393,8 +1385,7 @@
         "restocking_fee_percent": "10%",
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
-        "result": "waiting_for_human_approval",
-        "action_id": "act_6786c54a9b"
+        "result": "waiting_for_human_approval"
        }
       }
      ]
@@ -1407,7 +1398,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    2
+    3
    ],
    "tokens": 0,
    "usd": 0.0,

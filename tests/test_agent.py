@@ -2,7 +2,7 @@
 import json
 
 from app import agent, llm
-from app.grounding import check
+from app.grounding import check, tidy
 from app.kb import KB
 
 
@@ -68,3 +68,14 @@ def test_one_shared_word_is_not_a_match():
     assert KB.search("How long does a refund take?")[0]["cite"] == "PAY-08 §1"
     assert KB.search("Can I change my address?")[0]["cite"] == "CAN-09 §3"
     assert KB.search("I want an exchange")[0]["cite"] == "CAN-09 §4"
+
+
+def test_made_up_references_are_removed():
+    """From the second Gemini run: the model cited [ACT-06], which does not exist."""
+    assert tidy("Requested [ACT-06]. Fee applies [REF-01 §1, §2].") == "Requested. Fee applies [REF-01 §1, REF-01 §2]."
+    assert tidy("I don't know [Case: 1].") == "I don't know (Case: 1)."
+
+
+def test_sent_to_a_human_is_not_a_false_success():
+    assert not check("Your refund request has been sent to a human, case #1.", {}, "1", True, False)
+    assert check("The money has been sent to your bank.", {}, "", True, False)
