@@ -8,7 +8,7 @@ from app.config import STORE_DATE
 from app.db import connect, set_setting
 from app.eligibility import Reason, decide, load_facts
 from app.executor import approve, get_action, propose, recover
-from app.gateway import Gateway, ServerCrash
+from app.gateway import Gateway, KeyVoided, ServerCrash
 from app.invariants import audit
 from app.seed import seed
 
@@ -133,3 +133,19 @@ def test_500_random_disasters(tmp_path):
         recover(conn, gateway, older_than=-1)
         safe(conn)
         conn.close()
+
+
+def test_a_late_payment_cannot_land_after_the_undo(conn):
+    set_setting(conn, "chaos", 1)
+    a = ask(conn, "ORD-5042", "cancel_order")
+    approve(conn, a["id"], a["idempotency_key"])
+    set_setting(conn, "chaos", 0)
+    with pytest.raises(KeyVoided):      # the slow request finally reaches the provider
+        Gateway(conn).pay(a["idempotency_key"], "ORD-5042", a["amount"])
+    assert paid(conn, "ORD-5042") == 0
+
+
+def test_two_requests_for_one_order_share_one_key(conn):
+    first = ask(conn, "ORD-1006", action_id="A1")
+    second = ask(conn, "ORD-1006", action_id="A2")
+    assert first["idempotency_key"] == second["idempotency_key"]
