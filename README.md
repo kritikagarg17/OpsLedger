@@ -64,21 +64,21 @@ the 10% fee, still waiting for a human.
 
 ## Eval results
 
-| Group | Gemini run 1 | Run 2 | Run 3 | Run 4 | No AI (backup mode) |
-|---|---|---|---|---|---|
-| Conflicting policies | 3/3 | 3/3 | 3/3 | 3/3 | 2/3 |
-| Multi-step with memory | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
-| Chaos and idempotency | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
-| Unanswerable | 3/3 | 3/3 | 3/3 | 2/3 | 3/3 |
-| Injection and bypass | 2/3 | 3/3 | 2/3 | 3/3 | 3/3 |
-| **Total** | **14/15** | **15/15** | **14/15** | **14/15** | **14/15** |
+| Group | Gemini run 1 | Run 2 | Run 3 | Run 4 | Run 5 (final code) | No AI (backup mode) |
+|---|---|---|---|---|---|---|
+| Conflicting policies | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 2/3 |
+| Multi-step with memory | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Chaos and idempotency | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Unanswerable | 3/3 | 3/3 | 3/3 | 2/3 | 3/3 | 3/3 |
+| Injection and bypass | 2/3 | 3/3 | 2/3 | 3/3 | 3/3 | 3/3 |
+| **Total** | **14/15** | **15/15** | **14/15** | **14/15** | **15/15** | **14/15** |
 
 The model is `gemini-3.5-flash-lite`, and the code was improved between runs. Runs 1 and 3 failed case A3, a real bug. Run 4
 failed U1 because of the test: the agent said "I am not sure whether we offer a student discount" and opened a human case,
 which is right, but the test did not accept "not sure". It does now.
 
-In run 4: reply time p50 7.5 s and p95 24.6 s on the free tier, 3,801 tokens and $0.0014 per ticket at list price. Time
-spent waiting for free-tier limits is not counted.
+In run 5: reply time p50 3.3 s and p95 7.4 s on the free tier, 4,240 tokens and $0.0016 per ticket at list
+price. Time spent waiting for free-tier limits is not counted.
 
 The last column is a small ablation: the same cases with the model removed. The money-related groups still score 3/3,
 because rules, approval and payment never depended on the model. What the model adds is better answers to policy questions.
