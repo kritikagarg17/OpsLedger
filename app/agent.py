@@ -8,7 +8,7 @@ from .config import MAX_AGENT_STEPS, STORE_DATE
 from .db import get_setting, now, open_case, set_setting
 from .grounding import check, cites_in, tidy
 from .kb import KB
-from .tools import run_tool, schemas
+from .tools import needs_review, run_tool, schemas
 
 SYSTEM = f"""You are OpsLedger, a support agent for an online store. The store date is {STORE_DATE:%d %B %Y}.
 Customers and staff write to you.
@@ -94,6 +94,13 @@ class Turn:
             self.used_order_tool = True
         return result
 
+    def precheck(self):
+        """If the message asks for a refund on a named order that needs human review, code raises the case
+        now, before the model runs. An eval showed the model can skip its tools completely (case A3)."""
+        order, reason = re.search(r"\bORD-\d{4}\b", self.text.upper()), offline.reason_for(self.text)
+        if order and reason and needs_review(self.conn, order.group(0), reason):
+            self.call("check_eligibility", {"order_id": order.group(0), "reason": reason})
+
     def problems(self, reply) -> list[str]:
         started = time.perf_counter()
         order = get_setting(self.conn, "focus")
@@ -122,6 +129,9 @@ class Turn:
         context = "Policy sections found for this message:\n" + (
             "\n".join(f"[{s['cite']}] (effective {s['effective']}) {s['title']}: {s['text']}" for s in sections)
             or "None. The policies may not cover this.")
+        if self.last_decision:
+            context += ("\n\nThe rules engine has already checked this message. Tell the user this result, with the case "
+                        "number and the citation: " + json.dumps(self.last_decision, ensure_ascii=False))
         context += f"\n\nOrder being discussed: {get_setting(self.conn, 'focus') or 'none yet'}"
         context += f"\nRefund waiting for approval: {pending['order_id'] if pending else 'none'}"
         messages = [{"role": "system", "content": SYSTEM + "\n\n" + context}] + history(self.conn)
@@ -172,6 +182,7 @@ def handle(conn, text: str, allow_offline=True, patient=False, force_offline=Fal
     save(conn, "user", text)
     turn = Turn(conn, text)
     sections, reply = turn.retrieve(), None
+    turn.precheck()
     if not force_offline:
         # If a model fails partway, the next one starts the turn again. That is safe: tools only read,
         # or create a request that replaces the earlier one.

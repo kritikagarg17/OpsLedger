@@ -86,6 +86,12 @@ def check_eligibility(conn, args: RefundInput) -> dict:
     return describe(decision)
 
 
+def needs_review(conn, order_id: str, reason: str) -> bool:
+    """A read-only look, used by the agent before the model runs."""
+    decision = _decide(conn, RefundInput(order_id=order_id, reason=reason))
+    return decision is not None and decision.status == "needs_review"
+
+
 def _send_to_review(conn, decision: Decision) -> dict:
     """Opens the case in code. An eval showed the model can forget to do it (case A3)."""
     case = _case_once(conn, "review", decision.explanation, decision.order_id)
