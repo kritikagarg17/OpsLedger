@@ -90,6 +90,10 @@ python -m app.main          # http://localhost:8000
 
 With no key, it runs in a keyword-only backup mode. The live app also uses this mode if every model is out of quota.
 
+## AI assistance
+
+Built with an AI coding assistant, as the brief allows. The post-mortem is my own writing.
+
 ## Known limits
 
 - There is no customer login, so anyone in the demo can ask about any order.
