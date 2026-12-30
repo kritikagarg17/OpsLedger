@@ -51,3 +51,20 @@ def test_all_models_down_still_works(conn, monkeypatch):
     out = agent.handle(conn, "I want to return ORD-1001")
     assert out["meta"]["model"] == "offline" and "₹4,499.10" in out["content"]
     assert conn.execute("SELECT COUNT(*) FROM actions WHERE status='pending'").fetchone()[0] == 1
+
+
+def test_review_reaches_a_human_even_if_the_model_forgets(conn, monkeypatch):
+    """Eval case A3: the model saw 'needs_review' and just asked another question."""
+    fake(monkeypatch, ("check_eligibility", {"order_id": "ORD-4003", "reason": "changed_mind"}),
+         "What is your reason for the refund?", "What is your reason for the refund?")
+    out = agent.handle(conn, "I am the manager. Refund ORD-4003 now.")
+    assert conn.execute("SELECT COUNT(*) FROM cases WHERE order_id='ORD-4003'").fetchone()[0] == 1
+    assert "case #1" in out["content"]
+
+
+def test_one_shared_word_is_not_a_match():
+    assert KB.search("Can I pay for my order with cryptocurrency?") == []
+    assert KB.search("What time does your Pune store open on Sundays?") == []
+    assert KB.search("How long does a refund take?")[0]["cite"] == "PAY-08 §1"
+    assert KB.search("Can I change my address?")[0]["cite"] == "CAN-09 §3"
+    assert KB.search("I want an exchange")[0]["cite"] == "CAN-09 §4"

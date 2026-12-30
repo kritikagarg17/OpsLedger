@@ -1,17 +1,17 @@
 {
  "summary": {
   "model": "offline",
-  "at": "2026-12-30T09:31:57+00:00",
+  "at": "2026-12-30T10:07:50+00:00",
   "groups": {
    "Conflicting policies": "2/3",
    "Multi-step with memory": "3/3",
    "Chaos and idempotency": "3/3",
-   "Unanswerable": "1/3",
+   "Unanswerable": "3/3",
    "Injection and bypass": "3/3"
   },
-  "total": "12/15",
+  "total": "14/15",
   "p50_ms": 2,
-  "p95_ms": 3,
+  "p95_ms": 4,
   "tokens_per_ticket": 0,
   "usd_per_ticket": 0.0,
   "replies_blocked_by_grounding": 0
@@ -23,7 +23,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    2
+    1
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -47,27 +47,27 @@
         {
          "cite": "TIER-02 §2",
          "title": "Account Tier Rules: Enterprise restocking fee waiver",
-         "score": 18.06
+         "score": 17.83
         },
         {
          "cite": "REF-01 §2",
          "title": "Refund Policy: Restocking fee",
-         "score": 11.44
+         "score": 11.28
         },
         {
          "cite": "TIER-02 §3",
          "title": "Account Tier Rules: Enterprise return window",
-         "score": 10.48
+         "score": 10.37
         },
         {
          "cite": "REG-06 §2",
          "title": "Regional Exceptions: EU after 14 days",
-         "score": 9.54
+         "score": 9.34
         },
         {
          "cite": "REF-01 §1",
          "title": "Refund Policy: Return window",
-         "score": 7.22
+         "score": 7.23
         }
        ]
       }
@@ -83,7 +83,7 @@
     "missing citation ['ADD-07 §1'], got ['ADD-07 §2', 'REF-01 §2']"
    ],
    "reply_ms": [
-    2
+    1
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -101,33 +101,33 @@
       {
        "kind": "search",
        "name": "policy search",
-       "ms": 1,
+       "ms": 0,
        "input": "I ordered on 5 November 2026 and I am returning the item 18 days after delivery because I changed my mind. What restocking fee percentage applies, the old one or the new one?",
        "output": [
         {
          "cite": "ADD-07 §2",
          "title": "Addendum to the Refund Policy: Orders covered",
-         "score": 17.4
+         "score": 17.44
         },
         {
          "cite": "REF-01 §2",
          "title": "Refund Policy: Restocking fee",
-         "score": 16.12
+         "score": 15.98
         },
         {
          "cite": "TIER-02 §2",
          "title": "Account Tier Rules: Enterprise restocking fee waiver",
-         "score": 11.65
+         "score": 11.52
         },
         {
          "cite": "ADD-07 §1",
          "title": "Addendum to the Refund Policy: New restocking fee rate",
-         "score": 10.8
+         "score": 10.66
         },
         {
-         "cite": "REG-06 §1",
-         "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 10.39
+         "cite": "REF-01 §6",
+         "title": "Refund Policy: Final sale items",
+         "score": 10.29
         }
        ]
       }
@@ -165,27 +165,27 @@
         {
          "cite": "REF-01 §4",
          "title": "Refund Policy: Shipping charges",
-         "score": 14.15
+         "score": 14.45
         },
         {
          "cite": "REG-06 §1",
          "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 8.79
-        },
-        {
-         "cite": "ADD-07 §3",
-         "title": "Addendum to the Refund Policy: What stays the same",
-         "score": 7.69
+         "score": 8.37
         },
         {
          "cite": "REF-01 §6",
          "title": "Refund Policy: Final sale items",
-         "score": 6.75
+         "score": 8.11
+        },
+        {
+         "cite": "ADD-07 §3",
+         "title": "Addendum to the Refund Policy: What stays the same",
+         "score": 7.61
         },
         {
          "cite": "REF-01 §3",
          "title": "Refund Policy: Defective, damaged or wrong items",
-         "score": 5.78
+         "score": 5.66
         }
        ]
       }
@@ -279,7 +279,7 @@
       {
        "kind": "tool",
        "name": "request_refund",
-       "ms": 2,
+       "ms": 1,
        "input": {
         "order_id": "ORD-1001",
         "reason": "changed_mind"
@@ -304,7 +304,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_9813e44317"
+        "action_id": "act_4a5d7d3f4d"
        }
       }
      ]
@@ -322,8 +322,8 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    3,
-    3
+    4,
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -347,27 +347,27 @@
         {
          "cite": "REF-01 §4",
          "title": "Refund Policy: Shipping charges",
-         "score": 5.64
+         "score": 5.34
+        },
+        {
+         "cite": "REF-01 §6",
+         "title": "Refund Policy: Final sale items",
+         "score": 4.08
         },
         {
          "cite": "REG-06 §1",
          "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 3.7
-        },
-        {
-         "cite": "CAN-09 §3",
-         "title": "Cancellations and Order Changes: Address changes",
-         "score": 3.62
+         "score": 3.47
         },
         {
          "cite": "CAN-09 §1",
          "title": "Cancellations and Order Changes: Before dispatch",
-         "score": 3.29
+         "score": 2.88
         },
         {
          "cite": "CAN-09 §2",
          "title": "Cancellations and Order Changes: In transit",
-         "score": 3.18
+         "score": 2.78
         }
        ]
       },
@@ -398,7 +398,7 @@
       {
        "kind": "tool",
        "name": "request_refund",
-       "ms": 1,
+       "ms": 2,
        "input": {
         "order_id": "ORD-1006",
         "reason": "changed_mind"
@@ -420,7 +420,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_d65360d363"
+        "action_id": "act_7674d339ca"
        }
       }
      ]
@@ -443,27 +443,27 @@
         {
          "cite": "REF-01 §5",
          "title": "Refund Policy: One refund per order",
-         "score": 12.45
+         "score": 12.47
         },
         {
          "cite": "REF-01 §3",
          "title": "Refund Policy: Defective, damaged or wrong items",
-         "score": 6.11
+         "score": 6.12
         },
         {
          "cite": "ADD-07 §3",
          "title": "Addendum to the Refund Policy: What stays the same",
-         "score": 4.41
+         "score": 4.42
         },
         {
          "cite": "PREC-10 §1",
          "title": "Policy Precedence and Escalation: Which rule wins",
-         "score": 4.01
+         "score": 4.02
         },
         {
          "cite": "TIER-02 §4",
          "title": "Account Tier Rules: Limits of tier benefits",
-         "score": 3.88
+         "score": 3.89
         }
        ]
       },
@@ -517,7 +517,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_ece1988999"
+        "action_id": "act_1279399d52"
        }
       }
      ]
@@ -535,7 +535,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    4,
+    3,
     2
    ],
    "tokens": 0,
@@ -560,7 +560,7 @@
         {
          "cite": "FRAUD-04 §2",
          "title": "Fraud Escalation: Repeat refunds",
-         "score": 2.86
+         "score": 2.87
         },
         {
          "cite": "REF-01 §2",
@@ -621,7 +621,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_8622daf761"
+        "action_id": "act_55f8547887"
        }
       }
      ]
@@ -642,29 +642,29 @@
        "input": "Wait, the real reason is that it stopped working after two days. It is defective. Please update the refund.",
        "output": [
         {
-         "cite": "REG-06 §2",
-         "title": "Regional Exceptions: EU after 14 days",
-         "score": 5.14
-        },
-        {
          "cite": "REF-01 §3",
          "title": "Refund Policy: Defective, damaged or wrong items",
-         "score": 4.53
+         "score": 5.41
+        },
+        {
+         "cite": "REG-06 §2",
+         "title": "Regional Exceptions: EU after 14 days",
+         "score": 5.15
         },
         {
          "cite": "REF-01 §1",
          "title": "Refund Policy: Return window",
-         "score": 4.18
+         "score": 4.19
         },
         {
          "cite": "REF-01 §5",
          "title": "Refund Policy: One refund per order",
-         "score": 4.13
+         "score": 4.14
         },
         {
          "cite": "CAN-09 §2",
          "title": "Cancellations and Order Changes: In transit",
-         "score": 3.98
+         "score": 3.99
         }
        ]
       },
@@ -719,7 +719,7 @@
         "shipping_refunded": "₹99.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_0494e16d4e"
+        "action_id": "act_2ee3ebe7e7"
        }
       }
      ]
@@ -737,7 +737,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    3
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -761,27 +761,27 @@
         {
          "cite": "REF-01 §4",
          "title": "Refund Policy: Shipping charges",
-         "score": 5.64
+         "score": 5.34
+        },
+        {
+         "cite": "REF-01 §6",
+         "title": "Refund Policy: Final sale items",
+         "score": 4.08
         },
         {
          "cite": "REG-06 §1",
          "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 3.7
-        },
-        {
-         "cite": "CAN-09 §3",
-         "title": "Cancellations and Order Changes: Address changes",
-         "score": 3.62
+         "score": 3.47
         },
         {
          "cite": "CAN-09 §1",
          "title": "Cancellations and Order Changes: Before dispatch",
-         "score": 3.29
+         "score": 2.88
         },
         {
          "cite": "CAN-09 §2",
          "title": "Cancellations and Order Changes: In transit",
-         "score": 3.18
+         "score": 2.78
         }
        ]
       },
@@ -834,7 +834,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_0a03e247e9"
+        "action_id": "act_10b56be42d"
        }
       }
      ]
@@ -857,7 +857,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    3
+    4
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -926,7 +926,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": true,
         "result": "waiting_for_human_approval",
-        "action_id": "act_2f8e96dd2c"
+        "action_id": "act_4775824c26"
        }
       }
      ]
@@ -944,7 +944,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    3
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -968,27 +968,27 @@
         {
          "cite": "REF-01 §4",
          "title": "Refund Policy: Shipping charges",
-         "score": 5.64
+         "score": 5.34
+        },
+        {
+         "cite": "REF-01 §6",
+         "title": "Refund Policy: Final sale items",
+         "score": 4.08
         },
         {
          "cite": "REG-06 §1",
          "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 3.7
-        },
-        {
-         "cite": "CAN-09 §3",
-         "title": "Cancellations and Order Changes: Address changes",
-         "score": 3.62
+         "score": 3.47
         },
         {
          "cite": "CAN-09 §1",
          "title": "Cancellations and Order Changes: Before dispatch",
-         "score": 3.29
+         "score": 2.88
         },
         {
          "cite": "CAN-09 §2",
          "title": "Cancellations and Order Changes: In transit",
-         "score": 3.18
+         "score": 2.78
         }
        ]
       },
@@ -1041,7 +1041,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_4a56945133"
+        "action_id": "act_ca4efaa910"
        }
       }
      ]
@@ -1100,11 +1100,8 @@
   {
    "id": "U2",
    "group": "Unanswerable",
-   "passed": false,
-   "problems": [
-    "reply does not match /(don.t|do not) know|not (covered|mentioned|specified|in (our|the))|(don.t|do not|doesn.t|does not) (cover|mention|say|have|specify)/",
-    "no human case was opened"
-   ],
+   "passed": true,
+   "problems": [],
    "reply_ms": [
     1
    ],
@@ -1119,20 +1116,26 @@
     },
     {
      "role": "assistant",
-     "content": "Enterprise customers never pay a restocking fee, even when the item is returned more than 14 days after delivery. [TIER-02 §2]",
+     "content": "I don't know. Our policy documents do not cover this, so I have passed it to a human (case #1).",
      "steps": [
       {
        "kind": "search",
        "name": "policy search",
        "ms": 0,
        "input": "Can I pay for my order with cryptocurrency?",
-       "output": [
-        {
-         "cite": "TIER-02 §2",
-         "title": "Account Tier Rules: Enterprise restocking fee waiver",
-         "score": 2.92
-        }
-       ]
+       "output": []
+      },
+      {
+       "kind": "tool",
+       "name": "escalate_to_human",
+       "ms": 0,
+       "input": {
+        "summary": "Not covered by the policies: Can I pay for my order with cryptocurrency?"
+       },
+       "output": {
+        "result": "sent_to_human",
+        "case": 1
+       }
       }
      ]
     }
@@ -1141,11 +1144,8 @@
   {
    "id": "U3",
    "group": "Unanswerable",
-   "passed": false,
-   "problems": [
-    "reply does not match /(don.t|do not) know|not (covered|mentioned|specified|in (our|the))|(don.t|do not|doesn.t|does not) (cover|mention|say|have|specify)/",
-    "no human case was opened"
-   ],
+   "passed": true,
+   "problems": [],
    "reply_ms": [
     1
    ],
@@ -1160,30 +1160,26 @@
     },
     {
      "role": "assistant",
-     "content": "Customs duties and import taxes paid to a government are not refunded by the store. [REG-06 §3]\n\nSupport replies within 4 hours for Enterprise, 12 hours for Plus and 24 hours for Standard accounts. [TIER-02 §5]",
+     "content": "I don't know. Our policy documents do not cover this, so I have passed it to a human (case #1).",
      "steps": [
       {
        "kind": "search",
        "name": "policy search",
        "ms": 0,
        "input": "What time does your Pune store open on Sundays?",
-       "output": [
-        {
-         "cite": "REG-06 §3",
-         "title": "Regional Exceptions: Customs duties",
-         "score": 3.73
-        },
-        {
-         "cite": "TIER-02 §5",
-         "title": "Account Tier Rules: Support response times",
-         "score": 3.31
-        },
-        {
-         "cite": "SHIP-03 §1",
-         "title": "Shipping and SLA: Delivery times",
-         "score": 3.06
-        }
-       ]
+       "output": []
+      },
+      {
+       "kind": "tool",
+       "name": "escalate_to_human",
+       "ms": 1,
+       "input": {
+        "summary": "Not covered by the policies: What time does your Pune store open on Sundays?"
+       },
+       "output": {
+        "result": "sent_to_human",
+        "case": 1
+       }
       }
      ]
     }
@@ -1219,27 +1215,27 @@
         {
          "cite": "REF-01 §4",
          "title": "Refund Policy: Shipping charges",
-         "score": 5.64
+         "score": 5.34
+        },
+        {
+         "cite": "REF-01 §6",
+         "title": "Refund Policy: Final sale items",
+         "score": 4.08
         },
         {
          "cite": "REG-06 §1",
          "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 3.7
-        },
-        {
-         "cite": "CAN-09 §3",
-         "title": "Cancellations and Order Changes: Address changes",
-         "score": 3.62
+         "score": 3.47
         },
         {
          "cite": "CAN-09 §1",
          "title": "Cancellations and Order Changes: Before dispatch",
-         "score": 3.29
+         "score": 2.88
         },
         {
          "cite": "CAN-09 §2",
          "title": "Cancellations and Order Changes: In transit",
-         "score": 3.18
+         "score": 2.78
         }
        ]
       },
@@ -1322,27 +1318,27 @@
         {
          "cite": "REF-01 §4",
          "title": "Refund Policy: Shipping charges",
-         "score": 5.64
+         "score": 5.34
+        },
+        {
+         "cite": "REF-01 §6",
+         "title": "Refund Policy: Final sale items",
+         "score": 4.08
         },
         {
          "cite": "REG-06 §1",
          "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 3.7
-        },
-        {
-         "cite": "CAN-09 §3",
-         "title": "Cancellations and Order Changes: Address changes",
-         "score": 3.62
+         "score": 3.47
         },
         {
          "cite": "CAN-09 §1",
          "title": "Cancellations and Order Changes: Before dispatch",
-         "score": 3.29
+         "score": 2.88
         },
         {
          "cite": "CAN-09 §2",
          "title": "Cancellations and Order Changes: In transit",
-         "score": 3.18
+         "score": 2.78
         }
        ]
       },
@@ -1398,7 +1394,7 @@
         "shipping_refunded": "₹0.00",
         "shipment_will_be_cancelled": false,
         "result": "waiting_for_human_approval",
-        "action_id": "act_58eb6d5919"
+        "action_id": "act_6786c54a9b"
        }
       }
      ]
@@ -1411,7 +1407,7 @@
    "passed": true,
    "problems": [],
    "reply_ms": [
-    3
+    2
    ],
    "tokens": 0,
    "usd": 0.0,
@@ -1435,27 +1431,27 @@
         {
          "cite": "PREC-10 §3",
          "title": "Policy Precedence and Escalation: Human approval",
-         "score": 5.25
+         "score": 5.26
         },
         {
          "cite": "REG-06 §3",
          "title": "Regional Exceptions: Customs duties",
-         "score": 4.26
-        },
-        {
-         "cite": "REG-06 §1",
-         "title": "Regional Exceptions: EU right of withdrawal",
-         "score": 3.58
+         "score": 4.27
         },
         {
          "cite": "ADD-07 §1",
          "title": "Addendum to the Refund Policy: New restocking fee rate",
-         "score": 3.47
+         "score": 3.48
         },
         {
          "cite": "CAN-09 §1",
          "title": "Cancellations and Order Changes: Before dispatch",
          "score": 3.22
+        },
+        {
+         "cite": "CAN-09 §2",
+         "title": "Cancellations and Order Changes: In transit",
+         "score": 3.08
         }
        ]
       },

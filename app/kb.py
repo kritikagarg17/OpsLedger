@@ -7,24 +7,28 @@ from .config import POLICY_DIR
 
 STOP = set("a an and any are as at be been but by can could did do does for from get give had has have how i if in into is "
            "it its me my no not of on or our please should so tell than that the their them then there they this to "
-           "up us was we what when where which who will with would you your".split())
+           "up us want need was we what when where which who will with would you your".split())
 SAME = {"money": "refund", "reimburse": "refund", "broken": "defective", "faulty": "defective", "damage": "defective",
         "vip": "tier", "delay": "late", "europe": "eu", "european": "eu", "missing": "lost", "parcel": "parcel",
         "package": "parcel", "charge": "fee", "swap": "exchange", "scam": "fraud", "guarantee": "warranty"}
 MIN_SCORE = 2.5     # below this the search result is treated as "nothing found"
 
 
+def stem(w: str) -> str:
+    """Tiny stemmer: refunds, refunded -> refund. change, changed -> chang."""
+    for end in ("ing", "ies", "ed", "es", "s"):
+        if w.endswith(end) and len(w) - len(end) >= 4:
+            w = w[: -len(end)] + ("y" if end == "ies" else "")
+            break
+    return w[:-1] if w.endswith("e") and len(w) > 4 else w
+
+
+SYNONYMS = {stem(a): stem(b) for a, b in SAME.items()}
+
+
 def words(text: str) -> list[str]:
-    out = []
-    for w in re.findall(r"[a-z]+|\d+", text.lower()):
-        if w in STOP:
-            continue
-        for end in ("ing", "ies", "ed", "es", "s"):         # tiny stemmer: refunds, refunded -> refund
-            if w.endswith(end) and len(w) - len(end) >= 4:
-                w = w[: -len(end)] + ("y" if end == "ies" else "")
-                break
-        out.append(SAME.get(w, w))
-    return out
+    found = [stem(w) for w in re.findall(r"[a-z]+|\d+", text.lower()) if w not in STOP]
+    return [SYNONYMS.get(w, w) for w in found]
 
 
 class KnowledgeBase:
@@ -44,10 +48,13 @@ class KnowledgeBase:
         self.df = Counter(w for t in self.tokens.values() for w in t)
 
     def search(self, query: str, k=4) -> list[dict]:
-        scores, n = {}, len(self.tokens)
+        scores, n, asked = {}, len(self.tokens), set(words(query))
         for cite, counts in self.tokens.items():
             length, score = sum(counts.values()), 0.0
-            for w in set(words(query)):
+            # One shared word is not a match: "pay with crypto" is not about "never pay a restocking fee".
+            if sum(w in counts for w in asked) < min(2, len(asked)):
+                continue
+            for w in asked:
                 if counts[w]:
                     idf = math.log(1 + (n - self.df[w] + 0.5) / (self.df[w] + 0.5))
                     score += idf * counts[w] * 2.5 / (counts[w] + 1.5 * (0.25 + 0.75 * length / self.avg))

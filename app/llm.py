@@ -36,6 +36,7 @@ def chat(provider, messages, tools, patient=False) -> dict:
         body |= {"tools": tools, "tool_choice": "auto"}
     if "gpt-oss" in provider["model"]:
         body["reasoning_effort"] = "low"
+    waited = 0.0
     for attempt in range(5 if patient else 1):
         try:
             r = requests.post(provider["url"], json=body, timeout=30,
@@ -48,7 +49,7 @@ def chat(provider, messages, tools, patient=False) -> dict:
                 usage = data.get("usage") or {}
                 tokens_in, tokens_out = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
                 return {"message": data["choices"][0]["message"], "tokens_in": tokens_in, "tokens_out": tokens_out,
-                        "usd": (tokens_in * provider["in"] + tokens_out * provider["out"]) / 1e6}
+                        "waited": waited, "usd": (tokens_in * provider["in"] + tokens_out * provider["out"]) / 1e6}
             problem = f"HTTP {r.status_code}: {r.text[:200]}"
             try:
                 wait = min(float(r.headers.get("retry-after", 20)), 65)
@@ -58,6 +59,7 @@ def chat(provider, messages, tools, patient=False) -> dict:
                 wait = 600      # waiting will not fix these
         if patient and wait < 600:
             time.sleep(wait)
+            waited += wait
             continue
         break
     _resting[provider["model"]] = time.time() + wait

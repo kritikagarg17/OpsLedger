@@ -144,7 +144,7 @@ def main():
                "replies_blocked_by_grounding": sum(r["blocked"] for r in rows)}
     print("\n" + "\n".join(f"{g:26} {s}" for g, s in summary["groups"].items()))
     print(f"{'TOTAL':26} {summary['total']}\n")
-    print(f"Reply time p50 {summary['p50_ms']} ms, p95 {summary['p95_ms']} ms. "
+    print(f"Reply time p50 {summary['p50_ms']} ms, p95 {summary['p95_ms']} ms (waiting for free-tier limits not counted). "
           f"{summary['tokens_per_ticket']} tokens and ${summary['usd_per_ticket']} per ticket.")
     out = json.dumps({"summary": summary, "cases": rows}, ensure_ascii=False, indent=1)
     history = RESULTS / "history"

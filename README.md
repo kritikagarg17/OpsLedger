@@ -70,7 +70,7 @@ Rerun with `python -m evals.run`. Grading checks the database, the amounts and t
 
 ## Tests
 
-`python -m pytest` runs 44 tests with no key and no network, including 50 simultaneous approvals and 500 runs of random
+`python -m pytest` runs 46 tests with no key and no network, including 50 simultaneous approvals and 500 runs of random
 faults, repeat clicks and crashes. The safety audit must stay clean after every run.
 
 ## Post-mortem

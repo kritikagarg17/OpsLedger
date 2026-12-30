@@ -79,7 +79,17 @@ def _decide(conn, args: RefundInput) -> Decision | None:
 
 def check_eligibility(conn, args: RefundInput) -> dict:
     decision = _decide(conn, args)
-    return describe(decision) if decision else {"error": f"No order {args.order_id} exists."}
+    if decision is None:
+        return {"error": f"No order {args.order_id} exists."}
+    if decision.status == "needs_review":
+        return _send_to_review(conn, decision)
+    return describe(decision)
+
+
+def _send_to_review(conn, decision: Decision) -> dict:
+    """Opens the case in code. An eval showed the model can forget to do it (case A3)."""
+    case = _case_once(conn, "review", decision.explanation, decision.order_id)
+    return describe(decision) | {"result": "sent_to_human", "case": case}
 
 
 def request_refund(conn, args: RefundInput) -> dict:
@@ -92,7 +102,7 @@ def request_refund(conn, args: RefundInput) -> dict:
         return out | {"result": "waiting_for_human_approval", "action_id": action["id"]}
     withdraw(conn)      # the user moved on, so an older request must not stay clickable
     if decision.status == "needs_review":
-        return out | {"result": "sent_to_human", "case": _case_once(conn, "review", decision.explanation, args.order_id)}
+        return _send_to_review(conn, decision)
     return out | {"result": "refused"}
 
 
@@ -118,7 +128,7 @@ def _case_once(conn, kind, summary, order_id) -> int:
 TOOLS = {
     "lookup_order": (lookup_order, OrderInput, "Read one order, its shipment and its past refund."),
     "check_eligibility": (check_eligibility, RefundInput,
-                          "Ask the rules engine if an order can be refunded, and for how much. Changes nothing."),
+                          "Ask the rules engine if an order can be refunded, and for how much. Moves nothing."),
     "request_refund": (request_refund, RefundInput,
                        "Ask for a refund. The rules engine sets the amount, then a human must click Approve."),
     "search_policy": (search_policy, SearchInput, "Search the policy documents."),

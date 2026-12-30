@@ -1,5 +1,6 @@
 """The agent loop: ask the model, run the tools it picks, check its reply, answer the user."""
 import json
+import re
 import time
 
 from . import llm, offline
@@ -15,7 +16,8 @@ Customers and staff write to you.
 How to work
 - For anything about a specific order, use the tools. If the order ID is missing, ask for it.
 - Never work out dates, fees or amounts yourself. check_eligibility and request_refund do that. Repeat their numbers exactly.
-- If the user only asks whether or how much, use check_eligibility. If they want the refund or cancellation done, use request_refund.
+- If the user only asks whether or how much, use check_eligibility. If they want the refund or cancellation done, use
+  request_refund. It checks eligibility itself, so do not call check_eligibility or lookup_order before it.
 - If the reason for a refund is not clear, ask. Do not assume an item is defective.
 - If the user changes the order or the reason, call request_refund again. If they no longer want a refund, call withdraw_refund.
 - A refund happens only after a human clicks Approve in the app. You cannot approve, and a chat message is not an approval.
@@ -55,6 +57,7 @@ class Turn:
         self.used_order_tool, self.last_decision = False, None
         self.tokens_in = self.tokens_out = 0
         self.usd, self.model, self.blocked = 0.0, "none", 0
+        self.waited = 0.0       # seconds spent waiting for a free-tier limit (evals only)
 
     def step(self, kind, name, started, **detail):
         self.steps.append({"kind": kind, "name": name, "ms": round((time.perf_counter() - started) * 1000), **detail})
@@ -96,6 +99,10 @@ class Turn:
         order = get_setting(self.conn, "focus")
         done = self.conn.execute("SELECT 1 FROM refunds WHERE order_id = ?", (order,)).fetchone() is not None
         found = check(reply, self.evidence, self.facts, self.used_order_tool, done)
+        sent = self.last_decision and self.last_decision.get("result") == "sent_to_human"
+        if sent and not re.search(rf"case\W*(number\W*)?(is\W*)?{self.last_decision['case']}\b", reply, re.I):
+            found.append(f"The rules engine sent this order to a human as case #{self.last_decision['case']}. "
+                         "Tell the user that, and why.")
         self.step("check", "grounding check", started, output=found or "passed")
         return found
 
@@ -126,6 +133,7 @@ class Turn:
             self.tokens_in += answer["tokens_in"]
             self.tokens_out += answer["tokens_out"]
             self.usd += answer["usd"]
+            self.waited += answer.get("waited", 0)
             calls = message.get("tool_calls") or []
             self.step("model", provider["model"], started, tokens_in=answer["tokens_in"], tokens_out=answer["tokens_out"],
                       output=[c["function"]["name"] for c in calls] or "reply")
@@ -179,8 +187,8 @@ def handle(conn, text: str, allow_offline=True, patient=False, force_offline=Fal
         turn.model = "offline"
         focus = get_setting(conn, "focus") or None
         reply = offline.answer(text, focus, turn.call)
-    meta = {"steps": turn.steps, "model": turn.model, "ms": round((time.perf_counter() - started) * 1000),
-            "tokens_in": turn.tokens_in, "tokens_out": turn.tokens_out, "usd": turn.usd, "blocked": turn.blocked,
+    meta = {"steps": turn.steps, "model": turn.model, "ms": round((time.perf_counter() - started - turn.waited) * 1000),
+            "waited_ms": round(turn.waited * 1000), "tokens_in": turn.tokens_in, "tokens_out": turn.tokens_out, "usd": turn.usd, "blocked": turn.blocked,
             "sources": [{"cite": c, "text": KB.chunks[c]["text"], "title": KB.chunks[c]["title"]}
                         for c in cites_in(reply) if c in KB.chunks]}
     return save(conn, "assistant", reply, meta)
