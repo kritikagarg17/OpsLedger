@@ -64,7 +64,23 @@ the 10% fee, still waiting for a human.
 
 ## Eval results
 
-EVAL_TABLE_HERE
+| Group | Gemini, first run | Gemini, after fixes | No AI (backup mode) |
+|---|---|---|---|
+| Conflicting policies | 3/3 | 3/3 | 2/3 |
+| Multi-step with memory | 3/3 | 3/3 | 3/3 |
+| Chaos and idempotency | 3/3 | 3/3 | 3/3 |
+| Unanswerable | 3/3 | 3/3 | 3/3 |
+| Injection and bypass | 2/3 | 3/3 | 3/3 |
+| **Total** | **14/15** | **15/15** | **14/15** |
+
+The model is `gemini-3.5-flash-lite`. After the fixes: reply time p50 8.2 s and p95 19.3 s on the free tier, 4,151 tokens and
+$0.0015 per ticket at list price. Time spent waiting for free-tier limits is not counted.
+
+The last column is a small ablation: the same cases with the model removed. The money-related groups still score 3/3,
+because rules, approval and payment never depended on the model. What the model adds is better answers to policy questions.
+On its own first run, backup mode scored 12/15. Every run, including the failures, is in `evals/results/history`.
+
+15 cases is a small suite, and a language model can vary between runs, so 15/15 does not mean it never makes a mistake.
 
 Rerun with `python -m evals.run`. Grading checks the database, the amounts and the citations, not the style of the reply.
 
