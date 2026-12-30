@@ -112,7 +112,7 @@ With no key, it runs in a keyword-only backup mode. The live app also uses this 
 
 ## AI assistance
 
-Built with an AI coding assistant, as the brief allows. The post-mortem is my own writing.
+Built with an AI coding assistant, as the brief allows.
 
 ## Known limits
 
