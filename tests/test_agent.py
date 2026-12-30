@@ -93,3 +93,11 @@ def test_a_question_about_an_order_opens_no_case(conn, monkeypatch):
     fake(monkeypatch, "Which part of the order can I help with?")
     agent.handle(conn, "Where is ORD-4003?")
     assert conn.execute("SELECT COUNT(*) FROM cases").fetchone()[0] == 0
+
+
+def test_a_waiting_refund_must_be_mentioned(conn, monkeypatch):
+    """Found on the live app: a refund was waiting, but the reply only talked about something else."""
+    fake(monkeypatch, ("request_refund", {"order_id": "ORD-5042", "reason": "cancel_order"}),
+         "I have passed your question to a human.", "I have passed your question to a human.")
+    out = agent.handle(conn, "Please cancel ORD-5042 and refund me.")
+    assert "₹4,200.00" in out["content"] and "Approve" in out["content"]

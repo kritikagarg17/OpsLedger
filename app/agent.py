@@ -6,7 +6,7 @@ import time
 from . import llm, offline
 from .config import MAX_AGENT_STEPS, STORE_DATE
 from .db import get_setting, now, open_case, set_setting
-from .grounding import check, cites_in, tidy
+from .grounding import check, cites_in, numbers_in, tidy
 from .kb import KB
 from .tools import needs_review, run_tool, schemas
 
@@ -83,7 +83,7 @@ class Turn:
         self.step("tool", name, started, input=args, output=result)
         self.see(result.get("sections", []))
         self.see(KB.chunks[c] for c in result.get("citations", []) + result.get("rules_overridden", []))
-        trusted = {k: v for k, v in result.items() if k not in ("untrusted_customer_text", "sections")}
+        trusted = {k: v for k, v in result.items() if k not in ("untrusted_customer_text", "sections", "policy_text")}
         self.facts += " " + json.dumps(trusted, ensure_ascii=False)
         if name in ("lookup_order", "check_eligibility", "request_refund") and "error" not in result:
             self.used_order_tool, order = True, result["order_id"]
@@ -110,6 +110,10 @@ class Turn:
         if sent and not re.search(rf"case\W*(number\W*)?(is\W*)?{self.last_decision['case']}\b", reply, re.I):
             found.append(f"The rules engine sent this order to a human as case #{self.last_decision['case']}. "
                          "Tell the user that, and why.")
+        waiting = self.last_decision and self.last_decision.get("result") == "waiting_for_human_approval"
+        if waiting and not numbers_in(self.last_decision["refund_amount"]) <= numbers_in(reply):
+            found.append(f"A refund of {self.last_decision['refund_amount']} for {self.last_decision['order_id']} is waiting "
+                         "for human approval. Tell the user that.")
         self.step("check", "grounding check", started, output=found or "passed")
         return found
 

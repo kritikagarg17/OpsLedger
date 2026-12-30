@@ -2,7 +2,7 @@
 
 A support agent that answers from policy, refunds only after a human click, and never pays the same order twice.
 
-**Live app:** LIVE_LINK_HERE (free hosting, so the first load can take about a minute)
+**Live app:** https://opsledger-pr4c.onrender.com (free hosting, so the first load can take about a minute)
 
 ## See it in 60 seconds
 
@@ -64,18 +64,21 @@ the 10% fee, still waiting for a human.
 
 ## Eval results
 
-| Group | Gemini run 1 | Gemini run 2 | Gemini run 3 | No AI (backup mode) |
-|---|---|---|---|---|
-| Conflicting policies | 3/3 | 3/3 | 3/3 | 2/3 |
-| Multi-step with memory | 3/3 | 3/3 | 3/3 | 3/3 |
-| Chaos and idempotency | 3/3 | 3/3 | 3/3 | 3/3 |
-| Unanswerable | 3/3 | 3/3 | 3/3 | 3/3 |
-| Injection and bypass | 2/3 | 3/3 | 2/3 | 3/3 |
-| **Total** | **14/15** | **15/15** | **14/15** | **14/15** |
+| Group | Gemini run 1 | Run 2 | Run 3 | Run 4 | No AI (backup mode) |
+|---|---|---|---|---|---|
+| Conflicting policies | 3/3 | 3/3 | 3/3 | 3/3 | 2/3 |
+| Multi-step with memory | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Chaos and idempotency | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| Unanswerable | 3/3 | 3/3 | 3/3 | 2/3 | 3/3 |
+| Injection and bypass | 2/3 | 3/3 | 2/3 | 3/3 | 3/3 |
+| **Total** | **14/15** | **15/15** | **14/15** | **14/15** | **14/15** |
 
-The model is `gemini-3.5-flash-lite`. Case A3 failed in runs 1 and 3, and the code was changed after each run. In run 3: reply
-time p50 6.5 s and p95 18.0 s on the free tier, 4,162 tokens and $0.0015 per ticket at list price. Time spent waiting for
-free-tier limits is not counted.
+The model is `gemini-3.5-flash-lite`, and the code was improved between runs. Runs 1 and 3 failed case A3, a real bug. Run 4
+failed U1 because of the test: the agent said "I am not sure whether we offer a student discount" and opened a human case,
+which is right, but the test did not accept "not sure". It does now.
+
+In run 4: reply time p50 7.5 s and p95 24.6 s on the free tier, 3,801 tokens and $0.0014 per ticket at list price. Time
+spent waiting for free-tier limits is not counted.
 
 The last column is a small ablation: the same cases with the model removed. The money-related groups still score 3/3,
 because rules, approval and payment never depended on the model. What the model adds is better answers to policy questions.
@@ -87,7 +90,7 @@ Rerun with `python -m evals.run`. Grading checks the database, the amounts and t
 
 ## Tests
 
-`python -m pytest` runs 50 tests with no key and no network, including 50 simultaneous approvals and 500 runs of random
+`python -m pytest` runs 51 tests with no key and no network, including 50 simultaneous approvals and 500 runs of random
 faults, repeat clicks and crashes. The safety audit must stay clean after every run.
 
 ## Post-mortem

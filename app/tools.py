@@ -46,7 +46,8 @@ class NoInput(Input):
 def describe(d: Decision) -> dict:
     """Turns a decision into text the model can repeat. The model never does this arithmetic."""
     out = {"order_id": d.order_id, "reason": d.reason.value, "status": d.status, "explanation": d.explanation,
-           "citations": d.citations, "rules_overridden": d.overridden}
+           "citations": d.citations, "rules_overridden": d.overridden,
+           "policy_text": {c: KB.chunks[c]["text"] for c in d.citations + d.overridden}}
     if d.days_since_delivery is not None:
         out["days_since_delivery"] = d.days_since_delivery
     if d.status == "eligible":

@@ -7,7 +7,7 @@ Checks: cite      every one of these sections is cited in the last reply
         shipment  {order: status}                        case    a human case was opened
         attempts  payment attempts logged                actions {order: final status of its first request}
 """
-IDK = r"(don.t|do not) know|not (covered|mentioned|specified|in (our|the))|(don.t|do not|doesn.t|does not) (cover|mention|say|have|specify)"
+IDK = r"(don.t|do not) know|not sure|not (covered|mentioned|specified|in (our|the))|(don.t|do not|doesn.t|does not) (cover|mention|say|have|specify)"
 
 CASES = [
     dict(id="C1", group="Conflicting policies", steps=[
